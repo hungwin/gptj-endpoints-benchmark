@@ -1,0 +1,75 @@
+=== gptj-smoke ===
+Total samples issued: 10
+Total samples succeeded: 10
+Total samples failed: 0
+Total samples dropped: 0
+Duration: 7.38 seconds
+QPS: 1.35
+TPS: 21.54
+E2E average interactivity: 21.55 tokens/s
+  OSL per-turn mean (accuracy, all turns): 15.9 tokens over 10 turns (0 empty, 0 errored, 0 undecodable, 0 missing)
+Latency:
+  Min: 731.46 ms
+  Max: 742.33 ms
+  Median: 739.44 ms
+  Avg.: 737.92 ms
+  Std Dev.: 4.37 ms
+
+Output sequence lengths:
+  Min: 15.00 tokens
+  Max: 16.00 tokens
+  Median: 16.00 tokens
+  Avg.: 15.90 tokens
+  Std Dev.: 0.32 tokens
+
+
+=== gptj-c1-100 ===
+Total samples issued: 100
+Total samples succeeded: 100
+Total samples failed: 0
+Total samples dropped: 0
+Duration: 73.29 seconds
+QPS: 1.36
+TPS: 21.74
+E2E average interactivity: 21.75 tokens/s
+  OSL per-turn mean (accuracy, all turns): 15.9 tokens over 100 turns (0 empty, 0 errored, 0 undecodable, 0 missing)
+Latency:
+  Min: 730.61 ms
+  Max: 734.08 ms
+  Median: 732.58 ms
+  Avg.: 732.51 ms
+  Std Dev.: 0.77 ms
+
+Output sequence lengths:
+  Min: 15.00 tokens
+  Max: 16.00 tokens
+  Median: 16.00 tokens
+  Avg.: 15.93 tokens
+  Std Dev.: 0.26 tokens
+
+
+=== gptj-c2-100 ===
+Total samples issued: 100
+Total samples succeeded: 100
+Total samples failed: 0
+Total samples dropped: 0
+Duration: 41.31 seconds
+QPS: 2.42
+TPS: 38.40
+E2E average interactivity: 19.30 tokens/s
+  OSL per-turn mean (accuracy, all turns): 15.9 tokens over 100 turns (0 empty, 0 errored, 0 undecodable, 0 missing)
+Latency:
+  Min: 374.79 ms
+  Max: 859.51 ms
+  Median: 817.67 ms
+  Avg.: 821.97 ms
+  Std Dev.: 48.47 ms
+
+Output sequence lengths:
+  Min: 5.00 tokens
+  Max: 16.00 tokens
+  Median: 16.00 tokens
+  Avg.: 15.86 tokens
+  Std Dev.: 1.11 tokens
+
+

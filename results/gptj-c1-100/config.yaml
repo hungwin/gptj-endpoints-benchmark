@@ -1,0 +1,72 @@
+name: online_benchmark
+version: '1.0'
+type: online
+model_params:
+  name: /w/gptj-fp16-st
+  max_new_tokens: 16
+  min_new_tokens: 1
+  skip_special_tokens: true
+  streaming: 'off'
+  tokenizer_name: /home/onnode/mlperf-gptj/gptj-fp16-st
+datasets:
+- name: gptj-100
+  type: performance
+  path: /tmp/gptj-100.jsonl
+  format: .jsonl
+  samples: 100
+settings:
+  runtime:
+    n_samples_to_issue: 100
+    scheduler_random_seed: 42
+    dataloader_random_seed: 42
+  load_pattern:
+    type: concurrency
+    target_concurrency: 1
+  client:
+    num_workers: 4
+    log_level: INFO
+    warmup_connections: -1
+    auto_warmup_budget_fraction: 0.25
+    max_concurrent_warmup_connects: 128
+    max_connections: -1
+    transport:
+      type: zmq
+      recv_buffer_size: 16777216
+      send_buffer_size: 16777216
+      io_threads: 4
+      worker_io_threads: 1
+      high_water_mark: 0
+      linger: -1
+      immediate: 1
+    stream_all_chunks: false
+    worker_initialization_timeout: 60.0
+    worker_graceful_shutdown_wait: 0.5
+    worker_force_kill_timeout: 0.5
+    insecure: false
+    max_idle_time: 4.0
+    min_required_connections: -1
+    worker_gc_mode: relaxed
+  timeouts:
+    interrupted_teardown_grace_s: 30.0
+    service_ready_timeout_s: 30.0
+    warmup_drain_timeout_s: 240.0
+  warmup:
+    enabled: true
+    n_requests: 5
+    salt: false
+    drain: true
+    warmup_random_seed: 42
+  profiling: {}
+  early_stopping:
+    enabled: true
+  steady_state:
+    enabled: false
+  metrics_tokenizer_workers: 4
+  metrics_isl: true
+endpoint_config:
+  endpoints:
+  - http://localhost:8000
+  api_type: openai_completions
+report_dir: reports/gptj-c1-100
+verbose: false
+enable_cpu_affinity: true

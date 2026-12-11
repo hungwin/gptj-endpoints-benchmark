@@ -1,0 +1,28 @@
+== copying datasets to /home/onnode/mlperf-gptj/datasets (no overwrite) ==
+ok: /tmp/gptj-smoke.jsonl
+ok: /tmp/gptj-100.jsonl
+
+== sizes and checksums ==
+-rw-rw-r-- 1 onnode onnode 24304 Oct 20 20:27 gptj-100.jsonl
+-rw-rw-r-- 1 onnode onnode  2403 Oct 20 20:27 gptj-smoke.jsonl
+2f16930d79cf4327025086bb47b9d7121e770edb7c73caa40f7347af59bae196  gptj-100.jsonl
+7fb4a55dad7bdfe415e877c6f6c558a4d602b3094bd1904568c261af08a85c1b  gptj-smoke.jsonl
+identical: gptj-smoke.jsonl
+identical: gptj-100.jsonl
+
+== disk (root) ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  376G  335G   25G  94% /
+
+== looking for the original tokenizer script ==
+-- files mentioning local_files_only (excluding environments and caches) --
+/home/onnode/handoff-scripts/preserve_handoff_files.sh
+/home/onnode/vllm/vllm/transformers_utils/repo_utils.py
+/home/onnode/vllm/vllm/transformers_utils/dynamic_module.py
+/home/onnode/vllm/vllm/transformers_utils/config.py
+/home/onnode/vllm/vllm/tokenizers/registry.py
+/home/onnode/vllm/vllm/model_executor/model_loader/weight_utils.py
+/home/onnode/vllm/benchmarks/backend_request_func.py
+-- shell history lines mentioning the dataset --
+
+Done. Record the destination (/home/onnode/mlperf-gptj/datasets) and any script found above in the report (issue 5).

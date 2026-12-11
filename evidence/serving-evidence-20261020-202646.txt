@@ -1,0 +1,121 @@
+== time / host ==
+2026-10-20T20:26:46+00:00
+dfw0000003
+192.168.1.72 172.18.0.1 172.17.0.1 
+
+== container ==
+status=running restarts=0 oomkilled=false restartpolicy=no started=2026-10-20T19:50:16.706362195Z
+
+== /v1/models ==
+{"object":"list","data":[{"id":"/w/gptj-fp16-st","object":"model","created":1792528006,"owned_by":"vllm","root":"/w/gptj-fp16-st","parent":null,"max_model_len":512,"permission":[{"id":"modelperm-b5d6a5c410fa36f7","object":"model_permission","created":1792528006,"allow_create_engine":false,"allow_sampling":true,"allow_logprobs":true,"allow_search_indices":false,"allow_view":true,"allow_fine_tuning":false,"organization":"*","group":null,"is_blocking":false}]}]}
+
+== vLLM log, key lines ==
+19:(EngineCore pid=213) INFO 10-20 19:50:47 [rocm.py:496] Using ROCM_ATTN backend out of potential backends: ['ROCM_ATTN', 'TRITON_ATTN'].
+28:(EngineCore pid=213) INFO 10-20 19:50:52 [gpu_model_runner.py:4820] Model loading took 11.31 GiB memory and 5.863201 seconds
+29:(EngineCore pid=213) INFO 10-20 19:51:01 [gpu_worker.py:436] Available KV cache memory: 0.94 GiB
+30:(EngineCore pid=213) INFO 10-20 19:51:01 [kv_cache_utils.py:1319] GPU KV cache size: 2,208 tokens
+31:(EngineCore pid=213) INFO 10-20 19:51:01 [kv_cache_utils.py:1324] Maximum concurrency for 512 tokens per request: 4.31x
+32:(EngineCore pid=213) INFO 10-20 19:51:01 [core.py:283] init engine (profile, create kv cache, warmup model) took 8.68 seconds
+73:(EngineCore pid=213) WARNING 10-20 19:52:34 [chunked_prefill_paged_decode.py:398] Cannot use ROCm custom paged attention kernel, falling back to Triton implementation.
+75:(APIServer pid=1) INFO 10-20 19:52:42 [loggers.py:259] Engine 000: Avg prompt throughput: 0.9 tokens/s, Avg generation throughput: 2.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+76:(APIServer pid=1) INFO 10-20 19:52:52 [loggers.py:259] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+84:(APIServer pid=1) INFO 10-20 19:59:22 [loggers.py:259] Engine 000: Avg prompt throughput: 7.2 tokens/s, Avg generation throughput: 10.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+89:(APIServer pid=1) INFO 10-20 19:59:32 [loggers.py:259] Engine 000: Avg prompt throughput: 3.7 tokens/s, Avg generation throughput: 5.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+90:(APIServer pid=1) INFO 10-20 19:59:42 [loggers.py:259] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+105:(APIServer pid=1) INFO 10-20 20:02:12 [loggers.py:259] Engine 000: Avg prompt throughput: 15.5 tokens/s, Avg generation throughput: 21.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+120:(APIServer pid=1) INFO 10-20 20:02:22 [loggers.py:259] Engine 000: Avg prompt throughput: 14.6 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+134:(APIServer pid=1) INFO 10-20 20:02:32 [loggers.py:259] Engine 000: Avg prompt throughput: 14.1 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+149:(APIServer pid=1) INFO 10-20 20:02:42 [loggers.py:259] Engine 000: Avg prompt throughput: 15.1 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+164:(APIServer pid=1) INFO 10-20 20:02:52 [loggers.py:259] Engine 000: Avg prompt throughput: 15.0 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+178:(APIServer pid=1) INFO 10-20 20:03:02 [loggers.py:259] Engine 000: Avg prompt throughput: 13.7 tokens/s, Avg generation throughput: 21.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+193:(APIServer pid=1) INFO 10-20 20:03:12 [loggers.py:259] Engine 000: Avg prompt throughput: 16.0 tokens/s, Avg generation throughput: 21.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+204:(APIServer pid=1) INFO 10-20 20:03:22 [loggers.py:259] Engine 000: Avg prompt throughput: 10.1 tokens/s, Avg generation throughput: 15.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+205:(APIServer pid=1) INFO 10-20 20:03:32 [loggers.py:259] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+211:(APIServer pid=1) INFO 10-20 20:07:42 [loggers.py:259] Engine 000: Avg prompt throughput: 5.1 tokens/s, Avg generation throughput: 7.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+237:(APIServer pid=1) INFO 10-20 20:07:52 [loggers.py:259] Engine 000: Avg prompt throughput: 27.2 tokens/s, Avg generation throughput: 38.7 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+262:(APIServer pid=1) INFO 10-20 20:08:02 [loggers.py:259] Engine 000: Avg prompt throughput: 27.0 tokens/s, Avg generation throughput: 39.2 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+287:(APIServer pid=1) INFO 10-20 20:08:12 [loggers.py:259] Engine 000: Avg prompt throughput: 25.6 tokens/s, Avg generation throughput: 39.4 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.9%, Prefix cache hit rate: 0.0%
+312:(APIServer pid=1) INFO 10-20 20:08:22 [loggers.py:259] Engine 000: Avg prompt throughput: 26.6 tokens/s, Avg generation throughput: 37.2 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.2%, Prefix cache hit rate: 0.0%
+317:(APIServer pid=1) INFO 10-20 20:08:32 [loggers.py:259] Engine 000: Avg prompt throughput: 2.6 tokens/s, Avg generation throughput: 4.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+318:(APIServer pid=1) INFO 10-20 20:08:42 [loggers.py:259] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+321:(APIServer pid=1) INFO 10-20 20:18:42 [loggers.py:259] Engine 000: Avg prompt throughput: 1.5 tokens/s, Avg generation throughput: 15.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.5%, Prefix cache hit rate: 0.0%
+325:(APIServer pid=1) INFO 10-20 20:18:52 [loggers.py:259] Engine 000: Avg prompt throughput: 1.5 tokens/s, Avg generation throughput: 22.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 0.0%
+330:(APIServer pid=1) INFO 10-20 20:19:02 [loggers.py:259] Engine 000: Avg prompt throughput: 2.0 tokens/s, Avg generation throughput: 22.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.2%, Prefix cache hit rate: 0.0%
+335:(APIServer pid=1) INFO 10-20 20:19:12 [loggers.py:259] Engine 000: Avg prompt throughput: 2.0 tokens/s, Avg generation throughput: 22.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%
+338:(APIServer pid=1) INFO 10-20 20:19:22 [loggers.py:259] Engine 000: Avg prompt throughput: 0.5 tokens/s, Avg generation throughput: 12.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+339:(APIServer pid=1) INFO 10-20 20:19:32 [loggers.py:259] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+
+== VRAM used per GPU (amd-smi index) ==
+GPU: 0
+        USED_VRAM: 26 MB
+GPU: 1
+        USED_VRAM: 26 MB
+GPU: 2
+        USED_VRAM: 26 MB
+GPU: 3
+        USED_VRAM: 13380 MB
+GPU: 4
+        USED_VRAM: 26 MB
+
+== GFX / UMC activity per GPU (amd-smi index) ==
+GPU: 0
+        GFX_ACTIVITY: 100 %
+        UMC_ACTIVITY: 0 %
+GPU: 1
+        GFX_ACTIVITY: 100 %
+        UMC_ACTIVITY: 0 %
+GPU: 2
+        GFX_ACTIVITY: 100 %
+        UMC_ACTIVITY: 0 %
+GPU: 3
+        GFX_ACTIVITY: 100 %
+        UMC_ACTIVITY: 0 %
+GPU: 4
+        GFX_ACTIVITY: 100 %
+        UMC_ACTIVITY: 0 %
+
+== GPU architecture strings (rocminfo) ==
+      5       Name:                    amdgcn-amd-amdhsa--gfx11-generic   
+      5       Name:                    amdgcn-amd-amdhsa--gfx1100         
+      1   Marketing Name:          AMD EPYC 7313 16-Core Processor    
+      5   Marketing Name:          AMD Radeon™ RX 7600 XT           
+      5   Name:                    gfx1100                            
+
+== disk ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  376G  335G   25G  94% /
+
+== benchmark report: /home/onnode/endpoints/reports/gptj-c2-100 ==
+Total samples issued: 100
+Total samples succeeded: 100
+Total samples failed: 0
+Total samples dropped: 0
+Duration: 41.31 seconds
+QPS: 2.42
+TPS: 38.40
+E2E average interactivity: 19.30 tokens/s
+  OSL per-turn mean (accuracy, all turns): 15.9 tokens over 100 turns (0 empty, 0 errored, 0 undecodable, 0 missing)
+
+20:Latency:
+21-  Min: 374.79 ms
+22-  Max: 859.51 ms
+23-  Median: 817.67 ms
+24-  Avg.: 821.97 ms
+25-  Std Dev.: 48.47 ms
+26-
+--
+83:Input sequence lengths:
+84-  Min: 9.00 tokens
+85-  Max: 14.00 tokens
+86-  Median: 10.00 tokens
+87-  Avg.: 10.90 tokens
+88-  Std Dev.: 1.38 tokens
+89-
+--
+136:Output sequence lengths:
+137-  Min: 5.00 tokens
+138-  Max: 16.00 tokens
+139-  Median: 16.00 tokens
+140-  Avg.: 15.86 tokens
+141-  Std Dev.: 1.11 tokens
+142-

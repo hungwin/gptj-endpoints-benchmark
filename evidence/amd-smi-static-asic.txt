@@ -1,0 +1,71 @@
+GPU: 0
+    ASIC:
+        MARKET_NAME: AMD Radeon™ RX 7600 XT
+        VENDOR_ID: 0x1002
+        VENDOR_NAME: Advanced Micro Devices Inc. [AMD/ATI]
+        SUBVENDOR_ID: 0x1849
+        DEVICE_ID: 0x7480
+        SUBSYSTEM_ID: 0x5331
+        REV_ID: 0xc0
+        ASIC_SERIAL: 0x0000000000000000
+        OAM_ID: N/A
+        NUM_COMPUTE_UNITS: 32
+        TARGET_GRAPHICS_VERSION: gfx1102
+
+GPU: 1
+    ASIC:
+        MARKET_NAME: AMD Radeon™ RX 7600 XT
+        VENDOR_ID: 0x1002
+        VENDOR_NAME: Advanced Micro Devices Inc. [AMD/ATI]
+        SUBVENDOR_ID: 0x1849
+        DEVICE_ID: 0x7480
+        SUBSYSTEM_ID: 0x5331
+        REV_ID: 0xc0
+        ASIC_SERIAL: 0x0000000000000000
+        OAM_ID: N/A
+        NUM_COMPUTE_UNITS: 32
+        TARGET_GRAPHICS_VERSION: gfx1102
+
+GPU: 2
+    ASIC:
+        MARKET_NAME: AMD Radeon™ RX 7600 XT
+        VENDOR_ID: 0x1002
+        VENDOR_NAME: Advanced Micro Devices Inc. [AMD/ATI]
+        SUBVENDOR_ID: 0x1849
+        DEVICE_ID: 0x7480
+        SUBSYSTEM_ID: 0x5331
+        REV_ID: 0xc0
+        ASIC_SERIAL: 0x0000000000000000
+        OAM_ID: N/A
+        NUM_COMPUTE_UNITS: 32
+        TARGET_GRAPHICS_VERSION: gfx1102
+
+GPU: 3
+    ASIC:
+        MARKET_NAME: AMD Radeon™ RX 7600 XT
+        VENDOR_ID: 0x1002
+        VENDOR_NAME: Advanced Micro Devices Inc. [AMD/ATI]
+        SUBVENDOR_ID: 0x1849
+        DEVICE_ID: 0x7480
+        SUBSYSTEM_ID: 0x5331
+        REV_ID: 0xc0
+        ASIC_SERIAL: 0x0000000000000000
+        OAM_ID: N/A
+        NUM_COMPUTE_UNITS: 32
+        TARGET_GRAPHICS_VERSION: gfx1102
+
+GPU: 4
+    ASIC:
+        MARKET_NAME: AMD Radeon™ RX 7600 XT
+        VENDOR_ID: 0x1002
+        VENDOR_NAME: Advanced Micro Devices Inc. [AMD/ATI]
+        SUBVENDOR_ID: 0x1849
+        DEVICE_ID: 0x7480
+        SUBSYSTEM_ID: 0x5331
+        REV_ID: 0xc0
+        ASIC_SERIAL: 0x0000000000000000
+        OAM_ID: N/A
+        NUM_COMPUTE_UNITS: 32
+        TARGET_GRAPHICS_VERSION: gfx1102
+
+
