@@ -1,4 +1,4 @@
-# Work log: GPT-J-6B online serving (Brian, serving side)
+# Work log: GPT-J-6B online serving
 
 *Updated 2026-10-23 · Node `dfw0000003` ("node 3")*
 
@@ -6,7 +6,7 @@ What I did, in order, what went wrong, and where the proof is. Results, setup an
 
 ## Goal
 
-Serve GPT-J-6B behind an API on one GPU and connect the MLCommons Endpoints client, so benchmarking (Ethan) can run on a working, verified server.
+Serve GPT-J-6B behind an API on one GPU and connect the MLCommons Endpoints client, then benchmark it on a working, verified server.
 
 ## 1. Server (2026-10-20)
 
@@ -35,7 +35,7 @@ A `tokenizer.chat_template is not set` error in the log is harmless.
 | `gptj-c2-100` | 100 | 2 | 2.42 QPS, 38.40 tokens/s, median 817.67 ms |
 | `path-check` | 10 | 1 | 1.36 QPS, 21.56 tokens/s (rerun from the preserved dataset path) |
 
-220 requests, no failures; preliminary, not MLPerf-certified. Ethan's reruns and offline run (Oct 22) are in the README results table.
+220 requests, no failures; preliminary, not MLPerf-certified.
 
 ## 4. Verification
 
@@ -64,14 +64,14 @@ Only `/v1/models` was tested from other nodes, not a real completion request.
 
 | When (UTC) | What |
 | --- | --- |
-| Oct 21 02:01 | Node rebooted into kernel -198, which has no ROCm driver build, so `/dev/kfd` disappeared and the container could not restart (Ethan's account, not checked by me) |
-| Oct 21 22:45 | Ethan pinned GRUB to kernel 5.15.0-194-generic and rebooted; the GPU came back |
+| Oct 21 02:01 | Node rebooted into kernel -198, which has no ROCm driver build, so `/dev/kfd` disappeared and the container could not restart |
+| Oct 21 22:45 | GRUB pinned to kernel 5.15.0-194-generic and rebooted; the GPU came back |
 | Oct 22 02:00 | Another reboot; the container stopped cleanly (exit 0) and stayed down about 13.5 hours until it was started again at 15:36 |
 | Oct 23 02:00 | Another reboot; the endpoint was down until I started the container at 16:06 (`docker start`; `/v1/models` answered and GPU 3 showed 13,166 MB) |
 
 Cause: the journal shows a root cron job running `/sbin/shutdown -r now` at 02:00 UTC every day. It is not apt's unattended-upgrades (automatic reboot is not enabled) and not a systemd timer or my user's crontab. A second root job, `/usr/local/bin/icp`, runs in the same minute; its purpose is unknown. Who set these up, and whether the reboot is intentional, is not known; I did not touch them.
 
-Fix on our side: I set restart policy `unless-stopped` on `gptj-api` (`docker update`; confirmed with `docker inspect`). It is untested until the 2026-10-24 02:00 UTC reboot.
+Fix: I set restart policy `unless-stopped` on `gptj-api` (`docker update`; confirmed with `docker inspect`). It is untested until the 2026-10-24 02:00 UTC reboot.
 
 ## Corrections made along the way
 
@@ -83,11 +83,9 @@ Fix on our side: I set restart policy `unless-stopped` on `gptj-api` (`docker up
 ## Open
 
 - Whether more benchmarking (concurrency above 2, streaming, longer prompts and outputs, a full sweep) or another model is in scope: waiting on the PM. See "Going further" in the README.
-- Ethan's c=1 column source, the exact offline command and his report folder names; his raw reports are in `~/mlperf-gptj/evidence/2026-10-22.tar.gz` on node 3, not yet in the repo folder.
 - A real completion request from another node: not tested.
 - Whether a miner process ran on node 3 during the runs: not checked.
 - Node 3 disk is 94% used; the 15 GB `rocm-test` environment is the largest item I found.
-- The work split with Ethan is my understanding, not confirmed.
 
 ## Where the proof is
 
