@@ -1,6 +1,6 @@
 # GPT-J-6B online serving with MLCommons Endpoints (single GPU)
 
-*Status 2026-10-23 · Brian (serving), Ethan (benchmarking). Node names, paths and IPs are from a private lab network and are kept for reproducibility.*
+*Status 2026-10-23 · Node names, paths and IPs are from a private lab network and are kept for reproducibility.*
 
 ## Summary
 
